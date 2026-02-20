@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multiplying Algebraic Expressions – Mr. McLean Math</title>
+<style>
+  :root{
+    --bg:#f3f6ff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow:0 14px 40px rgba(2,6,23,.10);
+    --accent:#2563eb;
+    --accent2:#7c3aed;
+    --good:#16a34a;
+    --bad:#dc2626;
+    --radius:18px;
+    --font: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+
+  body{
+    margin:0;
+    font-family:var(--font);
+    background: radial-gradient(1200px 600px at 15% 0%, rgba(37,99,235,.18), transparent 60%),
+                radial-gradient(1000px 700px at 90% 10%, rgba(124,58,237,.16), transparent 55%),
+                var(--bg);
+    color:var(--text);
+  }
+
+  body.high-contrast{ background:#000; color:#fff; }
+  body.high-contrast .panel{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .chip, body.high-contrast select, body.high-contrast input{
+    background:#0b0b0b; color:#fff; border-color:#2a2a2a;
+  }
+  body.high-contrast .subtle{ color:#d1d5db; }
+  body.high-contrast .divider{ background:#2a2a2a; }
+  body.high-contrast .btn.secondary{ background:#111827; border-color:#2a2a2a; color:#fff; }
+  body.high-contrast .btn.ghost{ background:transparent; border-color:#2a2a2a; color:#fff; }
+  body.high-contrast .statCard{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .incorrectWrap{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .incorrectHead{ background:#111827; }
+  body.high-contrast .wsItem{ background:#0b0b0b; border-color:#2a2a2a; }
+  body.high-contrast .wsAnswer{ background:#0b1220; border-color:#2a2a2a; }
+
+  .wrap{ max-width:1000px; margin:0 auto; padding:22px 16px 28px; }
+  .topbar{ display:flex; gap:14px; align-items:stretch; flex-wrap:wrap; margin-bottom:14px; }
+
+  .brand{
+    flex: 1 1 320px;
+    padding:18px 18px;
+    border-radius:var(--radius);
+    background: linear-gradient(135deg, rgba(37,99,235,.95), rgba(124,58,237,.92));
+    color:#fff;
+    box-shadow: var(--shadow);
+  }
+  .brand h1{ margin:0 0 6px; font-size:22px; letter-spacing:.2px; }
+  .brand .sub{ margin:0; opacity:.9; font-size:14px; line-height:1.2; }
+
+  .panel{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+  .controls{ flex: 2 1 520px; padding:14px 14px; }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+
+  label.inline{
+    display:flex; gap:8px; align-items:center;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:#fff;
+  }
+  body.high-contrast label.inline{ background:#0b0b0b; }
+
+  select, input[type="text"]{
+    font-size:16px; padding:10px 12px;
+    border-radius:14px; border:1px solid var(--border);
+    background:#fff; color:var(--text); outline:none;
+  }
+  select:focus, input[type="text"]:focus{
+    border-color: rgba(37,99,235,.7);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+
+  .tabs{ display:flex; gap:8px; margin-top:10px; }
+  .chip{
+    border:1px solid var(--border);
+    background:#fff;
+    border-radius:999px;
+    padding:10px 12px;
+    cursor:pointer;
+    user-select:none;
+    font-weight:650;
+  }
+  .chip.active{
+    border-color: rgba(37,99,235,.45);
+    box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+  }
+
+  .main{ display:grid; grid-template-columns: 1fr; gap:14px; margin-top:14px; }
+  .game{ padding:18px; }
+  .worksheet{ padding:18px; }
+
+  .divider{ height:1px; background:var(--border); margin:14px 0; }
+
+  .problemBox{
+    border:1px solid var(--border);
+    background: linear-gradient(180deg, rgba(37,99,235,.06), rgba(124,58,237,.04));
+    border-radius: var(--radius);
+    padding:18px;
+  }
+
+  .problemTitle{ display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .problemTitle .label{ font-weight:750; font-size:14px; letter-spacing:.2px; color: var(--muted); }
+
+  .bigExpr{
+    margin-top:8px;
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:.3px;
+    line-height:1.15;
+    word-break:break-word;
+  }
+
+  .subtle{ color:var(--muted); font-size:14px; }
+
+  .btn{
+    border:none;
+    padding:11px 14px;
+    border-radius:14px;
+    font-weight:750;
+    font-size:16px;
+    cursor:pointer;
+    background:var(--accent);
+    color:#fff;
+  }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn.secondary{ background:#fff; color:var(--text); border:1px solid var(--border); }
+  .btn.ghost{ background:transparent; color:var(--text); border:1px solid var(--border); }
+
+  .actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+  .statusRow{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:12px; }
+
+  .badge{
+    display:inline-flex; gap:8px; align-items:center;
+    padding:8px 10px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#fff;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  .ok{ color:var(--good); }
+  .no{ color:var(--bad); }
+
+  .feedback{ min-height:28px; font-size:18px; font-weight:800; margin-top:10px; }
+
+  .aria-live{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+  .stats{ margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; }
+
+  .statCard{
+    flex:1 1 160px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:10px 12px;
+    background:#fff;
+  }
+  .statCard .k{ font-size:12px; color:var(--muted); font-weight:700; }
+  .statCard .v{ font-size:20px; font-weight:850; margin-top:2px; }
+
+  .incorrectWrap{
+    margin-top:12px;
+    border:1px solid var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .incorrectHead{
+    padding:10px 12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    user-select:none;
+    background: rgba(100,116,139,.06);
+    font-weight:800;
+  }
+  .incorrectList{ padding:10px 12px; display:none; }
+  .incorrectItem{ font-family:var(--mono); font-size:13px; margin:6px 0; }
+
+  .wsHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .wsTitle{ margin:0; font-size:18px; font-weight:900; }
+  .wsInstruction{ margin:6px 0 0; color:var(--muted); font-weight:700; }
+
+  .wsTools{ display:flex; gap:10px; flex-wrap:wrap; }
+
+  .wsGrid{ display:grid; grid-template-columns: 1fr; gap:10px; }
+  @media (min-width: 860px){ .wsGrid{ grid-template-columns: 1fr 1fr; } }
+
+  .wsItem{
+    border:1px solid var(--border);
+    border-radius:16px;
+    background:#fff;
+    padding:12px 12px;
+  }
+  .wsTop{ display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:8px; }
+  .wsNum{ font-weight:900; color:var(--muted); }
+  .wsExpr{ font-size:22px; font-weight:900; line-height:1.2; word-break:break-word; }
+  .wsAnswer{
+    margin-top:10px;
+    padding:10px 10px;
+    border-radius:14px;
+    border:1px dashed rgba(37,99,235,.45);
+    background: rgba(37,99,235,.06);
+    display:none;
+  }
+  .wsAnswer .k{ font-weight:900; color:var(--muted); font-size:12px; letter-spacing:.2px; }
+  .wsAnswer .v{ margin-top:4px; font-family:var(--mono); font-size:16px; font-weight:900; }
+
+  .smallNote{ font-size:13px; color:var(--muted); margin-top:10px; font-weight:650; }
+  .footer{ text-align:center; margin-top:14px; font-size:13px; color:var(--muted); font-weight:700; }
+
+  .devPanel{
+    margin-top:12px;
+    border:1px dashed rgba(124,58,237,.55);
+    background: rgba(124,58,237,.06);
+    border-radius:16px;
+    padding:12px;
+    display:none;
+  }
+  .devPanel .title{ font-weight:900; color:var(--muted); margin-bottom:8px; }
+  .devLine{ font-family:var(--mono); font-size:13px; margin:6px 0; }
+
+  @media print{
+    .topbar, #gamePanel, .footer, .smallNote, .devPanel{ display:none !important; }
+    body{ background:#fff !important; }
+    .panel{ box-shadow:none !important; }
+    .wsExpr{ font-size:18px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>Multiplying Algebraic Expressions</h1>
+      <p class="sub">Multiply and simplify algebraic terms (no brackets, no exponents). Free input + Worksheet mode.</p>
+    </div>
+
+    <div class="panel controls">
+      <div class="row">
+        <div class="row">
+          <span class="subtle" style="font-weight:800;">Difficulty</span>
+          <select id="difficulty" aria-label="Difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+            <option value="random">Random</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <span class="subtle" style="font-weight:800;">Worksheet size</span>
+          <select id="worksheetSize" aria-label="Worksheet size">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="15">15</option>
+          </select>
+        </div>
+
+        <label class="inline">
+          <input type="checkbox" id="soundToggle" checked />
+          <span style="font-weight:800;">Sound</span>
+        </label>
+
+        <label class="inline">
+          <input type="checkbox" id="contrastToggle" />
+          <span style="font-weight:800;">High contrast</span>
+        </label>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Mode tabs">
+        <div class="chip active" id="tabGame" role="tab" tabindex="0" aria-selected="true">Game Mode</div>
+        <div class="chip" id="tabWorksheet" role="tab" tabindex="0" aria-selected="false">Worksheet Mode</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="panel game" id="gamePanel">
+      <div class="problemBox">
+        <div class="problemTitle">
+          <div>
+            <div class="label">Multiply and simplify</div>
+            <div class="bigExpr" id="problemExpr">...</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="smallNote" style="margin-top:8px;">
+              Enter = Submit (or Next after Correct). Esc = Clear.
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row" style="align-items:flex-end;">
+          <div style="flex:1 1 340px;">
+            <div class="subtle" style="font-weight:900; margin-bottom:6px;">Your answer</div>
+            <input id="answerInput" type="text" placeholder="Example: -24ab" style="width:100%; font-size:18px; font-weight:800;" autocomplete="off" />
+          </div>
+          <div class="actions">
+            <button class="btn" id="submitBtn">Submit</button>
+            <button class="btn secondary" id="nextBtn" disabled>Next</button>
+            <button class="btn ghost" id="clearBtn">Clear</button>
+            <button class="btn secondary" id="stepsBtn" style="display:none;">Show Steps</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="aria-live" id="ariaLive" aria-live="polite"></div>
+
+        <div class="statusRow">
+          <div class="badge"><span>✔/✖</span><span id="markText" class="subtle" style="font-weight:900;">—</span></div>
+          <div class="badge"><span>Answer</span><span id="answerPreview" class="subtle" style="font-weight:900;">(hidden)</span></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="statCard"><div class="k">Total</div><div class="v" id="stTotal">0</div></div>
+        <div class="statCard"><div class="k">Correct</div><div class="v" id="stCorrect">0</div></div>
+        <div class="statCard"><div class="k">Accuracy</div><div class="v" id="stAcc">0%</div></div>
+        <div class="statCard"><div class="k">Score</div><div class="v" id="stScore">0</div></div>
+        <div class="statCard"><div class="k">Streak</div><div class="v" id="stStreak">0</div></div>
+      </div>
+
+      <div class="incorrectWrap">
+        <div class="incorrectHead" id="incorrectToggle">
+          <span>Incorrect list</span>
+          <span class="subtle" id="incorrectCount">0</span>
+        </div>
+        <div class="incorrectList" id="incorrectList"></div>
+      </div>
+
+      <div class="devPanel" id="devPanel">
+        <div class="title">Developer tests (?dev=1)</div>
+        <div id="devOut"></div>
+      </div>
+    </div>
+
+    <div class="panel worksheet" id="worksheetPanel" style="display:none;">
+      <div class="wsHeader">
+        <div>
+          <h2 class="wsTitle">Worksheet</h2>
+          <p class="wsInstruction">Multiply and simplify each expression. Click Reveal to check your answer.</p>
+        </div>
+        <div class="wsTools">
+          <button class="btn secondary" id="wsGenerateBtn">Generate</button>
+          <button class="btn secondary" id="wsRevealAllBtn">Reveal All</button>
+          <button class="btn ghost" id="wsHideAllBtn">Hide All</button>
+          <button class="btn secondary" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <div class="wsGrid" id="wsGrid"></div>
+
+      <div class="smallNote">
+        Tip: Worksheet updates instantly when you change difficulty or worksheet size.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">Created by Mr. McLean Math</div>
+</div>
+
+<script>
+/* =========================================================
+   Multiplying Algebraic Expressions
+   Key rules enforced:
+   - Multiplication symbol display: centered dot only (·)
+   - Every question is multiplication (>= 2 factors) and includes >= 1 variable
+   - Variables from one family only: {a,b,c} OR {x,y,z}
+   - Max 2 variables; no repeats (prevents exponents)
+   - Hide coefficient 1 / -1 in the answer (x not 1x; -x not -1x)
+   - HARD: strict numeric constraints:
+       A) Integer hard:
+          - Never true 2-digit × 2-digit unless EXACTLY ONE ends with 0
+          - (so 30 × 17 allowed; 14 × 18 not allowed; 20 × 30 not allowed)
+       B) Decimal hard:
+          - If a decimal exists, then (decimal*10) is two-digit AND it multiplies ONLY ONE single-digit factor
+          - No other non-1 numeric factors allowed in that problem (prevents DD×DD after removing the decimal)
+========================================================= */
+
+const DOT = " \u00B7 ";
+const FAMILIES = [
+  ["a","b","c"],
+  ["x","y","z"]
+];
+
+/* ===== Sound ===== */
+let audioCtx = null;
+function beep(ok){
+  if(!document.getElementById("soundToggle").checked) return;
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    o.type = "sine";
+    o.frequency.value = ok ? 880 : 220;
+    g.gain.value = 0.08;
+    o.start();
+    setTimeout(()=>{ o.stop(); }, 120);
+  }catch(e){}
+}
+
+/* ===== State ===== */
+let state = { current:null, awaitingNext:false, score:0, total:0, correct:0, streak:0, incorrect:[] };
+
+/* ===== Util ===== */
+function rint(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(arr){ return arr[rint(0,arr.length-1)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function oneDecimal(n){
+  return Math.round(n * 10) / 10;
+}
+function fmtNum(n){
+  if(Number.isInteger(n)) return String(n);
+  return String(oneDecimal(n)).replace(/\.0$/,"");
+}
+function isIntegerLike(n){
+  return Number.isFinite(n) && Number.isInteger(n);
+}
+function isOneDecimalPlace(n){
+  if(!Number.isFinite(n)) return false;
+  if(Number.isInteger(n)) return false;
+  return Math.abs(oneDecimal(n) - n) < 1e-9;
+}
+
+/* ===== Formatting ===== */
+function coeffToText(c){
+  if(c === 1) return "";
+  if(c === -1) return "-";
+  return fmtNum(c);
+}
+function canonicalAnswer(coeff, vars){
+  const v = vars.slice().sort();
+  if(v.length === 0) return fmtNum(coeff);
+  const cText = coeffToText(coeff);
+  return cText + v.join("");
+}
+function displayVarFactor(coeff, v){
+  if(coeff === 1) return v;
+  if(coeff === -1) return "-" + v;
+  return fmtNum(coeff) + v;
+}
+
+/* =========================================================
+   INPUT PARSER (monomial only)
+   - Accept decimals: dot OR comma (one decimal place max)
+   - Accept thousands: spaces or commas
+   - Reject any operators/parentheses (unsimplified)
+========================================================= */
+function parseMonomialInput(raw){
+  if(raw == null) return null;
+  let s = String(raw).trim();
+  if(!s) return null;
+
+  if(/[()]/.test(s)) return null;
+  if(/[\+\*\/]/.test(s)) return null;
+  if(/[×·]/.test(s)) return null;
+  if(s.slice(1).includes("-")) return null;
+
+  if(!/^-?[0-9a-zA-Z,\.\s]+$/.test(s)) return null;
+
+  s = s.replace(/\s+/g,"");
+
+  let sign = 1;
+  if(s[0] === "-"){ sign = -1; s = s.slice(1); }
+  if(!s) return null;
+
+  const m = s.match(/^([0-9,\.]*)([a-zA-Z]*)$/);
+  if(!m) return null;
+
+  let numPart = m[1] || "";
+  let letters = (m[2] || "").toLowerCase();
+
+  if(letters.length === 0) return null;
+  if(letters.length > 2) return null;
+  if(letters.length === 2 && letters[0] === letters[1]) return null;
+
+  const allowedAll = new Set(["a","b","c","x","y","z"]);
+  for(const ch of letters){
+    if(!allowedAll.has(ch)) return null;
+  }
+
+  let coeffStr = numPart;
+  const hasDot = coeffStr.includes(".");
+  const hasComma = coeffStr.includes(",");
+
+  if(hasDot && hasComma){
+    coeffStr = coeffStr.replace(/,/g,"");
+  }else if(hasDot){
+    coeffStr = coeffStr.replace(/,/g,"");
+  }else if(hasComma){
+    const commas = (coeffStr.match(/,/g)||[]).length;
+    if(commas === 1){
+      const parts = coeffStr.split(",");
+      if(parts[1].length === 1){
+        coeffStr = parts[0] + "." + parts[1];
+      }else{
+        coeffStr = coeffStr.replace(/,/g,"");
+      }
+    }else{
+      coeffStr = coeffStr.replace(/,/g,"");
+    }
+  }
+
+  let coeff = 1;
+  if(coeffStr !== ""){
+    if(!/^\d+(\.\d+)?$/.test(coeffStr)) return null;
+    if(coeffStr.includes(".")){
+      const dp = coeffStr.split(".")[1].length;
+      if(dp > 1) return null;
+    }
+    coeff = parseFloat(coeffStr);
+    if(!Number.isFinite(coeff)) return null;
+  }
+  coeff = oneDecimal(coeff * sign);
+
+  return { coeff, vars: letters.split("").sort() };
+}
+
+function sameMonomial(user, target){
+  if(!user || !target) return false;
+  if(oneDecimal(user.coeff) !== oneDecimal(target.coeff)) return false;
+  if(user.vars.length !== target.vars.length) return false;
+  for(let i=0;i<user.vars.length;i++){
+    if(user.vars[i] !== target.vars[i]) return false;
+  }
+  return true;
+}
+
+/* =========================================================
+   HARD VALIDATION (the important fix)
+========================================================= */
+function hardFactorsAreValid(numericFactors){
+  // numericFactors = [{value:number, kind:"int"|"dec"} ...] for each factor coefficient/constant (abs values, but keep sign irrelevant)
+  // "nonOne" means abs != 1
+  const nonOne = numericFactors.filter(f => Math.abs(f.value) !== 1);
+
+  // must have >=2 factors overall handled elsewhere; here we just enforce numeric constraints
+  const decs = nonOne.filter(f => f.kind === "dec");
+  if(decs.length > 1) return false;
+
+  if(decs.length === 1){
+    const dec = decs[0];
+    // decimal must be one decimal place (game uses 1 dp)
+    if(!isOneDecimalPlace(dec.value)) return false;
+
+    const decMag = Math.round(Math.abs(dec.value) * 10); // remove decimal
+    if(!(decMag >= 10 && decMag <= 99)) return false; // must become two-digit
+
+    // exactly ONE other non-one numeric factor, and it must be single-digit (2..9)
+    const others = nonOne.filter(f => f !== dec);
+    if(others.length !== 1) return false;
+
+    const other = others[0];
+    if(other.kind !== "int") return false;
+    const m = Math.abs(other.value);
+    if(!(m >= 2 && m <= 9)) return false;
+
+    // This guarantees: removing decimal gives (two-digit) × (single-digit), and nothing else.
+    return true;
+  }
+
+  // integer-only case
+  const ints = nonOne.filter(f => f.kind === "int").map(f => Math.abs(f.value));
+
+  // reject anything 100+ (keeps things sane)
+  if(ints.some(v => v >= 100)) return false;
+
+  const twoDigits = ints.filter(v => v >= 10 && v <= 99);
+
+  if(twoDigits.length <= 1) return true;
+
+  if(twoDigits.length === 2){
+    const a = twoDigits[0], b = twoDigits[1];
+    const aEnds0 = (a % 10 === 0);
+    const bEnds0 = (b % 10 === 0);
+
+    // EXACTLY ONE ends with 0 (matches your wording)
+    if(aEnds0 === bEnds0) return false;
+
+    return true;
+  }
+
+  // 3+ two-digit factors -> not allowed
+  return false;
+}
+
+/* =========================================================
+   GENERATOR
+========================================================= */
+function pickVars(diff){
+  const fam = pick(FAMILIES);
+  const varCount = (Math.random() < 0.70) ? 2 : 1;
+  const vars = shuffle(fam).slice(0,varCount).sort();
+  return { fam, vars };
+}
+
+function genVarCoeffInt(diff){
+  const max = (diff==="easy") ? 9 : (diff==="medium") ? 12 : 25;
+  let c = rint(1, max);
+  if(diff==="easy"){
+    if(Math.random() < 0.12) c = -c;
+  }else if(diff==="medium"){
+    if(Math.random() < 0.45) c = -c;
+  }else{
+    if(Math.random() < 0.60) c = -c;
+  }
+  return c;
+}
+
+function genConstInt(diff){
+  const max = (diff==="easy") ? 12 : (diff==="medium") ? 20 : 90;
+  let k = rint(2, max); // avoid 1
+  if(diff==="easy"){
+    if(Math.random() < 0.12) k = -k;
+  }else if(diff==="medium"){
+    if(Math.random() < 0.45) k = -k;
+  }else{
+    if(Math.random() < 0.60) k = -k;
+  }
+  return k;
+}
+
+function genHardDecimalFactor(){
+  // decimal with 1 dp where (decimal*10) is two-digit 10..99 and NOT an integer
+  const base = rint(11, 99); // 11..99 (avoid 10 -> 1.0)
+  if(base % 10 === 0) return genHardDecimalFactor(); // avoid x.0
+  const dec = oneDecimal(base / 10);
+  if(Number.isInteger(dec)) return genHardDecimalFactor();
+  if(dec < 1.1) return genHardDecimalFactor();
+  return dec;
+}
+
+function hardPickTwoDigitEnds0(){
+  return 10 * rint(1,9); // 10..90
+}
+function hardPickTwoDigitNotEnds0(){
+  let n = rint(10,99);
+  if(n % 10 === 0) return hardPickTwoDigitNotEnds0();
+  return n;
+}
+function hardPickSingleDigit(){
+  return rint(2,9);
+}
+
+function generateProblem(difficulty){
+  let d = difficulty;
+  if(d === "random") d = pick(["easy","medium","hard"]);
+
+  for(let tries=0; tries<700; tries++){
+    const { vars } = pickVars(d);
+
+    // both styles: sometimes 2 factors, sometimes 3+ factors
+    // But ALWAYS multiplication => must end with >=2 total factors.
+    let wantExtraFactor = (d==="easy") ? (Math.random() < 0.30)
+                       : (d==="medium") ? (Math.random() < 0.50)
+                       : (Math.random() < 0.55);
+
+    // Hard: sometimes decimals
+    const useDecimal = (d==="hard") && (Math.random() < 0.28);
+
+    // Build coefficients and constants
+    let varCoeffs = [];
+    let constFactors = [];
+
+    if(d !== "hard"){
+      // easy/medium: integers only
+      for(let i=0;i<vars.length;i++){
+        varCoeffs.push(genVarCoeffInt(d));
+      }
+      // ensure >=2 factors:
+      // if 2 vars -> already 2 factors
+      // if 1 var -> must add a constant
+      if(vars.length === 1 || wantExtraFactor){
+        constFactors.push(genConstInt(d));
+      }
+    }else{
+      // HARD with strict rules
+      if(useDecimal){
+        // Decimal scenario: exactly TWO non-one numeric factors total:
+        // - one decimal (1 dp) that becomes two-digit when *10
+        // - one single-digit integer (2..9)
+        // All other numeric factors must be +/-1.
+        const dec = genHardDecimalFactor();
+        const sd = hardPickSingleDigit();
+
+        const decSigned = (Math.random() < 0.6 ? -dec : dec);
+        const sdSigned  = (Math.random() < 0.6 ? -sd  : sd);
+
+        if(vars.length === 2){
+          // Put decimal on one variable coeff, the other variable coeff is +/-1
+          const decOnFirst = Math.random() < 0.5;
+          varCoeffs = decOnFirst ? [decSigned, (Math.random()<0.5 ? -1 : 1)]
+                                 : [(Math.random()<0.5 ? -1 : 1), decSigned];
+          // Put the single digit as a constant factor so the expression still looks like multiplication
+          constFactors = [sdSigned];
+        }else{
+          // One variable: variable coeff is decimal, constant is single-digit
+          varCoeffs = [decSigned];
+          constFactors = [sdSigned];
+        }
+
+        // Validate hard rules (important)
+      }else{
+        // Integer hard: allow at most two two-digit factors, and if two then EXACTLY one ends with 0
+        const scenario = Math.random();
+
+        if(scenario < 0.40){
+          // The "DD × DD (with one trailing 0)" scenario
+          const tens = hardPickTwoDigitEnds0();
+          const other = hardPickTwoDigitNotEnds0();
+          const aSigned = (Math.random() < 0.60) ? -tens : tens;
+          const bSigned = (Math.random() < 0.55) ? -other : other;
+
+          if(vars.length === 2){
+            // Put both two-digit factors on the variable coefficients (no extra large constants)
+            // optionally make one coeff +/-1 to shift one factor into constants sometimes
+            if(Math.random() < 0.55){
+              varCoeffs = [aSigned, bSigned];
+              constFactors = [];
+            }else{
+              varCoeffs = [aSigned, (Math.random()<0.5 ? -1 : 1)];
+              constFactors = [bSigned];
+            }
+          }else{
+            varCoeffs = [aSigned];
+            constFactors = [bSigned];
+          }
+        }else{
+          // Normal integer hard: at most ONE two-digit factor; others single-digit
+          const allowOneTwoDigit = Math.random() < 0.55;
+          const twoDigit = allowOneTwoDigit ? hardPickTwoDigitNotEnds0() : null;
+
+          // Start var coeffs
+          for(let i=0;i<vars.length;i++){
+            // default to single-digit (or +/-1) to avoid accidental DD×DD
+            let c;
+            if(Math.random() < 0.25){
+              c = (Math.random()<0.5 ? -1 : 1);
+            }else{
+              c = hardPickSingleDigit();
+              if(Math.random() < 0.60) c = -c;
+            }
+            varCoeffs.push(c);
+          }
+
+          // Place the single two-digit factor somewhere (var coeff or constant), if chosen
+          if(twoDigit != null){
+            const tdSigned = (Math.random() < 0.60) ? -twoDigit : twoDigit;
+            if(Math.random() < 0.55){
+              // replace one var coeff with two-digit
+              const idx = rint(0, varCoeffs.length-1);
+              varCoeffs[idx] = tdSigned;
+            }else{
+              constFactors.push(tdSigned);
+            }
+          }
+
+          // add an extra small constant sometimes (single-digit only)
+          if(vars.length === 1 || wantExtraFactor){
+            let k = hardPickSingleDigit();
+            if(Math.random() < 0.60) k = -k;
+            constFactors.push(k);
+          }
+
+          // very occasionally add another +/-1 factor (doesn't change value but can add variety) - skip to avoid confusion
+        }
+      }
+    }
+
+    // Build factor objects
+    let factors = [];
+
+    for(let i=0;i<vars.length;i++){
+      const c = (varCoeffs[i] == null) ? genVarCoeffInt(d) : varCoeffs[i];
+      factors.push({ type:"var", v: vars[i], c });
+    }
+    for(const k of constFactors){
+      factors.push({ type:"const", k });
+    }
+
+    // Must have at least 2 factors (multiplication), and must include at least one variable (always true here)
+    if(factors.length < 2) continue;
+
+    // Reject constant factor of +/-1 (avoid pointless multiplication by 1)
+    if(factors.some(f => f.type==="const" && (f.k === 1 || f.k === -1))) continue;
+
+    // In easy/medium, avoid negative constants too often already done
+
+    // HARD: enforce strict numeric-factor rule with a final validation
+    if(d === "hard"){
+      const numericFactors = factors.map(f=>{
+        const val = (f.type==="var") ? f.c : f.k;
+        return { value: Math.abs(val), kind: isOneDecimalPlace(Math.abs(val)) ? "dec" : "int" };
+      });
+      if(!hardFactorsAreValid(numericFactors)) continue;
+    }
+
+    // Shuffle for both display styles
+    factors = shuffle(factors);
+
+    // Display
+    const qParts = factors.map(f=>{
+      if(f.type === "var") return displayVarFactor(f.c, f.v);
+      return fmtNum(f.k);
+    });
+    const q = qParts.join(DOT);
+
+    // Ensure the question actually shows multiplication clearly (must include dot)
+    if(!q.includes("\u00B7")) continue;
+
+    // Compute answer
+    let coeff = 1;
+    let outVars = [];
+    for(const f of factors){
+      if(f.type === "var"){
+        coeff = oneDecimal(coeff * f.c);
+        outVars.push(f.v);
+      }else{
+        coeff = oneDecimal(coeff * f.k);
+      }
+    }
+    outVars = Array.from(new Set(outVars)).sort();
+    if(outVars.length < 1) continue;
+    if(coeff === 0) continue;
+
+    // avoid massive coefficients
+    if(Math.abs(coeff) > 99999) continue;
+
+    const a = canonicalAnswer(coeff, outVars);
+
+    // keep question compact
+    if(q.length > (d==="easy" ? 18 : d==="medium" ? 26 : 38)) continue;
+
+    return { difficulty:d, q, monomial:{ coeff, vars: outVars }, a };
+  }
+
+  // fallback
+  return { difficulty:"easy", q: "2x" + DOT + "3", monomial:{ coeff:6, vars:["x"] }, a: "6x" };
+}
+
+/* ===== Game flow ===== */
+function setFeedback(html, ariaText){
+  document.getElementById("feedback").innerHTML = html || "";
+  document.getElementById("ariaLive").textContent = ariaText || "";
+}
+function updateStats(){
+  document.getElementById("stTotal").textContent = state.total;
+  document.getElementById("stCorrect").textContent = state.correct;
+  const acc = state.total ? Math.round((state.correct/state.total)*100) : 0;
+  document.getElementById("stAcc").textContent = acc + "%";
+  document.getElementById("stScore").textContent = state.score;
+  document.getElementById("stStreak").textContent = state.streak;
+  document.getElementById("incorrectCount").textContent = state.incorrect.length;
+
+  const list = document.getElementById("incorrectList");
+  list.innerHTML = "";
+  for(const item of state.incorrect.slice(-30).reverse()){
+    const div = document.createElement("div");
+    div.className = "incorrectItem";
+    div.textContent = `Q: ${item.q} | Your: ${item.your} | Correct: ${item.correct}`;
+    list.appendChild(div);
+  }
+}
+function resetMarks(){
+  document.getElementById("markText").textContent = "—";
+  document.getElementById("markText").className = "subtle";
+  document.getElementById("answerPreview").textContent = "(hidden)";
+  document.getElementById("stepsBtn").style.display = "none";
+}
+function newGameProblem(){
+  state.awaitingNext = false;
+  document.getElementById("nextBtn").disabled = true;
+  document.getElementById("answerInput").value = "";
+  resetMarks();
+  setFeedback("", "");
+
+  const diff = document.getElementById("difficulty").value;
+  state.current = generateProblem(diff);
+
+  document.getElementById("problemExpr").textContent = state.current.q;
+  setTimeout(()=>document.getElementById("answerInput").focus(), 0);
+}
+function showCorrect(){
+  document.getElementById("markText").textContent = "✔";
+  document.getElementById("markText").className = "ok";
+  setFeedback(`<span class="ok">Correct!</span> <span class="subtle" style="font-weight:800;">Press Enter or click Next.</span>`, "Correct");
+}
+function showIncorrect(){
+  document.getElementById("markText").textContent = "✖";
+  document.getElementById("markText").className = "no";
+  setFeedback(`<span class="no">Incorrect.</span> <span class="subtle" style="font-weight:800;">Click “Show Steps” for the rule reminder.</span>`, "Incorrect");
+  document.getElementById("stepsBtn").style.display = "inline-block";
+}
+function submitAnswer(){
+  if(state.awaitingNext) return;
+
+  const input = document.getElementById("answerInput").value;
+  const user = parseMonomialInput(input);
+
+  state.total++;
+
+  if(!user){
+    state.streak = 0;
+    state.incorrect.push({q: state.current.q, your: input || "(blank)", correct: state.current.a});
+    showIncorrect();
+    document.getElementById("answerPreview").textContent = state.current.a;
+    beep(false);
+    updateStats();
+    return;
+  }
+
+  const ok = sameMonomial(user, state.current.monomial);
+
+  if(ok){
+    state.correct++;
+    state.streak++;
+    state.score += 10;
+    if(state.streak % 5 === 0) state.score += 5;
+
+    showCorrect();
+    beep(true);
+
+    state.awaitingNext = true;
+    document.getElementById("nextBtn").disabled = false;
+  }else{
+    state.streak = 0;
+    state.incorrect.push({q: state.current.q, your: input, correct: state.current.a});
+    showIncorrect();
+    document.getElementById("answerPreview").textContent = state.current.a;
+    beep(false);
+  }
+
+  updateStats();
+}
+function showSteps(){
+  const a = state.current.a;
+  setFeedback(
+    `<div style="margin-top:4px;">
+      <div class="subtle" style="font-weight:900; margin-bottom:6px;">Show Steps</div>
+      <div style="font-weight:850;">1) Multiply the numbers (coefficients).</div>
+      <div style="margin-top:6px; font-weight:850;">2) Multiply the variables (write each variable once).</div>
+      <div style="margin-top:6px; font-weight:850;">3) Sign rule: (+)(+) = +, (+)(-) = -, (-)(-) = +.</div>
+      <div style="margin-top:6px; font-weight:850;">4) Hide 1: write x instead of 1x (and -x instead of -1x).</div>
+      <div style="margin-top:6px; font-weight:850;">5) Hard mode rules: decimals may appear; DD×DD only allowed when exactly one DD ends with 0.</div>
+      <div style="margin-top:10px; font-weight:950;">Correct simplified answer:</div>
+      <div style="margin-top:6px; font-family:var(--mono); font-size:18px; font-weight:900;">${a}</div>
+    </div>`,
+    "Steps shown"
+  );
+}
+
+/* ===== Worksheet ===== */
+let worksheetData = [];
+function buildWorksheet(){
+  const grid = document.getElementById("wsGrid");
+  grid.innerHTML = "";
+
+  const size = parseInt(document.getElementById("worksheetSize").value, 10);
+  const diff = document.getElementById("difficulty").value;
+
+  worksheetData = [];
+  for(let i=0;i<size;i++){
+    const p = generateProblem(diff);
+    worksheetData.push(p);
+  }
+
+  for(let i=0;i<worksheetData.length;i++){
+    const p = worksheetData[i];
+
+    const item = document.createElement("div");
+    item.className = "wsItem";
+
+    const top = document.createElement("div");
+    top.className = "wsTop";
+
+    const num = document.createElement("div");
+    num.className = "wsNum";
+    num.textContent = (i+1) + ".";
+
+    const btn = document.createElement("button");
+    btn.className = "btn secondary";
+    btn.textContent = "Reveal";
+    btn.style.padding = "9px 12px";
+    btn.style.borderRadius = "12px";
+
+    top.appendChild(num);
+    top.appendChild(btn);
+
+    const expr = document.createElement("div");
+    expr.className = "wsExpr";
+    expr.textContent = p.q;
+
+    const ans = document.createElement("div");
+    ans.className = "wsAnswer";
+    ans.id = "wsAns_" + i;
+    ans.innerHTML = `<div class="k">ANSWER</div><div class="v">${p.a}</div>`;
+
+    btn.addEventListener("click", ()=>{
+      const box = document.getElementById("wsAns_" + i);
+      const shown = box.style.display === "block";
+      box.style.display = shown ? "none" : "block";
+      btn.textContent = shown ? "Reveal" : "Hide";
+    });
+
+    item.appendChild(top);
+    item.appendChild(expr);
+    item.appendChild(ans);
+    grid.appendChild(item);
+  }
+}
+function wsRevealAll(){
+  for(let i=0;i<worksheetData.length;i++){
+    const box = document.getElementById("wsAns_" + i);
+    if(box) box.style.display = "block";
+    const item = box?.parentElement;
+    if(item){
+      const btn = item.querySelector("button");
+      if(btn) btn.textContent = "Hide";
+    }
+  }
+}
+function wsHideAll(){
+  for(let i=0;i<worksheetData.length;i++){
+    const box = document.getElementById("wsAns_" + i);
+    if(box) box.style.display = "none";
+    const item = box?.parentElement;
+    if(item){
+      const btn = item.querySelector("button");
+      if(btn) btn.textContent = "Reveal";
+    }
+  }
+}
+
+/* ===== Mode switch ===== */
+function setMode(mode){
+  const gamePanel = document.getElementById("gamePanel");
+  const wsPanel = document.getElementById("worksheetPanel");
+  const tabGame = document.getElementById("tabGame");
+  const tabWs = document.getElementById("tabWorksheet");
+
+  const isGame = (mode === "game");
+  gamePanel.style.display = isGame ? "block" : "none";
+  wsPanel.style.display = isGame ? "none" : "block";
+
+  tabGame.classList.toggle("active", isGame);
+  tabWs.classList.toggle("active", !isGame);
+
+  tabGame.setAttribute("aria-selected", isGame ? "true" : "false");
+  tabWs.setAttribute("aria-selected", !isGame ? "true" : "false");
+
+  if(!isGame){ buildWorksheet(); }
+  else{ setTimeout(()=>document.getElementById("answerInput").focus(), 0); }
+}
+
+/* ===== Dev tests (?dev=1) ===== */
+function isDev(){
+  try{
+    const u = new URL(window.location.href);
+    return u.searchParams.get("dev") === "1";
+  }catch(e){ return false; }
+}
+function runDevTests(){
+  const out = document.getElementById("devOut");
+  out.innerHTML = "";
+  let total = 0, passed = 0;
+
+  function t(name, fn){
+    total++;
+    const ok = !!fn();
+    if(ok) passed++;
+    const d = document.createElement("div");
+    d.className = "devLine";
+    d.innerHTML = `${ok ? '<span class="ok">PASS</span>' : '<span class="no">FAIL</span>'} — ${name}`;
+    out.appendChild(d);
+  }
+
+  // Parser tests
+  t("parse: ab -> coeff 1 vars ab", ()=>{ const p = parseMonomialInput("ab"); return p && p.coeff===1 && p.vars.join("")==="ab"; });
+  t("parse: -ab -> coeff -1 vars ab", ()=>{ const p = parseMonomialInput("-ab"); return p && p.coeff===-1 && p.vars.join("")==="ab"; });
+  t("parse: 12,345xy -> coeff 12345 vars xy", ()=>{ const p = parseMonomialInput("12,345xy"); return p && p.coeff===12345 && p.vars.join("")==="xy"; });
+  t("parse: 12 345xy -> coeff 12345 vars xy", ()=>{ const p = parseMonomialInput("12 345xy"); return p && p.coeff===12345 && p.vars.join("")==="xy"; });
+  t("parse: 1.2x -> coeff 1.2 vars x", ()=>{ const p = parseMonomialInput("1.2x"); return p && p.coeff===1.2 && p.vars.join("")==="x"; });
+  t("parse: 1,2x -> coeff 1.2 vars x", ()=>{ const p = parseMonomialInput("1,2x"); return p && p.coeff===1.2 && p.vars.join("")==="x"; });
+
+  t("reject unsimplified: 3x*4y", ()=> parseMonomialInput("3x*4y")===null);
+  t("reject dot in input: 3x·4y", ()=> parseMonomialInput("3x·4y")===null);
+  t("reject plus: 3x+4y", ()=> parseMonomialInput("3x+4y")===null);
+  t("reject pure number: 12", ()=> parseMonomialInput("12")===null);
+  t("reject repeat vars: xx", ()=> parseMonomialInput("xx")===null);
+
+  // Generator tests: dot only
+  t("gen: dot only (no * or ×)", ()=>{
+    for(let i=0;i<80;i++){
+      const p = generateProblem("hard");
+      if(p.q.includes("*") || p.q.includes("×")) return false;
+      if(!p.q.includes("·")) return false;
+    }
+    return true;
+  });
+
+  // Generator tests: never single term, always has dot
+  t("gen: >=2 factors always (must include dot)", ()=>{
+    for(let i=0;i<120;i++){
+      const p = generateProblem("easy");
+      if(!p.q.includes("·")) return false;
+    }
+    return true;
+  });
+
+  // Family coherence
+  t("gen: family coherence (abc OR xyz only)", ()=>{
+    const abc = new Set(["a","b","c"]);
+    const xyz = new Set(["x","y","z"]);
+    for(let i=0;i<160;i++){
+      const p = generateProblem("hard");
+      const vars = p.monomial.vars;
+      const allAbc = vars.every(v=>abc.has(v));
+      const allXyz = vars.every(v=>xyz.has(v));
+      if(!(allAbc || allXyz)) return false;
+    }
+    return true;
+  });
+
+  // HARD numeric rule test: no illegal DD×DD
+  t("hard: never illegal DD×DD (only one DD may exist OR exactly one ends with 0 when there are 2 DD)", ()=>{
+    function extractAbsFactorsFromQ(q){
+      // split by dot, parse each token:
+      // token can be number, or number+var, or var, or -var
+      const tokens = q.split("·").map(s=>s.trim());
+      let mags = [];
+      for(const tok of tokens){
+        // const only
+        if(/^-?\d+(\.\d+)?$/.test(tok)){
+          mags.push(Math.abs(parseFloat(tok)));
+          continue;
+        }
+        // var factor like -12x or 3.4y or x or -x
+        const m = tok.match(/^(-?\d+(?:\.\d+)?)?([a-z])$/i);
+        if(m){
+          const num = m[1];
+          if(num == null || num === "") mags.push(1);
+          else mags.push(Math.abs(parseFloat(num)));
+        }
+      }
+      return mags;
+    }
+
+    for(let i=0;i<240;i++){
+      const p = generateProblem("hard");
+      const mags = extractAbsFactorsFromQ(p.q);
+      const nonOne = mags.filter(v=>v !== 1);
+      const decs = nonOne.filter(v=>!Number.isInteger(v));
+      if(decs.length > 1) return false;
+
+      if(decs.length === 1){
+        const dec = decs[0];
+        const decMag = Math.round(dec * 10);
+        if(!(decMag>=10 && decMag<=99)) return false;
+        const others = nonOne.filter(v=>v !== dec);
+        if(others.length !== 1) return false;
+        const o = others[0];
+        if(!Number.isInteger(o) || o<2 || o>9) return false;
+      }else{
+        const ints = nonOne.filter(v=>Number.isInteger(v));
+        const dd = ints.filter(v=>v>=10 && v<=99);
+        if(dd.length === 2){
+          const a0 = dd[0]%10===0, b0 = dd[1]%10===0;
+          if(a0 === b0) return false;
+        }
+        if(dd.length > 2) return false;
+      }
+    }
+    return true;
+  });
+
+  const summary = document.createElement("div");
+  summary.className = "devLine";
+  summary.innerHTML = `<span style="font-weight:900;">${passed}/${total}</span> tests passed.`;
+  out.prepend(summary);
+}
+
+/* ===== Events ===== */
+document.getElementById("submitBtn").addEventListener("click", submitAnswer);
+document.getElementById("nextBtn").addEventListener("click", newGameProblem);
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+  document.getElementById("answerInput").value = "";
+  document.getElementById("answerInput").focus();
+});
+document.getElementById("stepsBtn").addEventListener("click", showSteps);
+
+document.getElementById("contrastToggle").addEventListener("change", (e)=>{
+  document.body.classList.toggle("high-contrast", e.target.checked);
+});
+
+document.getElementById("difficulty").addEventListener("change", ()=>{
+  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
+  if(wsVisible) buildWorksheet();
+  else newGameProblem();
+});
+
+document.getElementById("worksheetSize").addEventListener("change", ()=>{
+  const wsVisible = document.getElementById("worksheetPanel").style.display !== "none";
+  if(wsVisible) buildWorksheet();
+});
+
+document.getElementById("wsGenerateBtn").addEventListener("click", buildWorksheet);
+document.getElementById("wsRevealAllBtn").addEventListener("click", wsRevealAll);
+document.getElementById("wsHideAllBtn").addEventListener("click", wsHideAll);
+
+document.getElementById("tabGame").addEventListener("click", ()=>setMode("game"));
+document.getElementById("tabWorksheet").addEventListener("click", ()=>setMode("worksheet"));
+
+document.getElementById("tabGame").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("game"); });
+document.getElementById("tabWorksheet").addEventListener("keydown", (e)=>{ if(e.key==="Enter") setMode("worksheet"); });
+
+document.getElementById("answerInput").addEventListener("keydown", (e)=>{
+  if(e.key === "Escape"){ document.getElementById("answerInput").value = ""; return; }
+  if(e.key === "Enter"){
+    if(state.awaitingNext) newGameProblem();
+    else submitAnswer();
+  }
+});
+
+document.getElementById("incorrectToggle").addEventListener("click", ()=>{
+  const list = document.getElementById("incorrectList");
+  const open = list.style.display === "block";
+  list.style.display = open ? "none" : "block";
+});
+
+/* ===== Init ===== */
+function init(){
+  if(isDev()){
+    document.getElementById("devPanel").style.display = "block";
+    runDevTests();
+  }
+  newGameProblem();
+  updateStats();
+}
+init();
+</script>
+</body>
+</html>
